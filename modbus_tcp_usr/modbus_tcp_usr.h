@@ -1,0 +1,42 @@
+#ifndef MODBUS_TCP_USR_H
+#define MODBUS_TCP_USR_H
+
+
+#include <stdio.h>
+#ifndef _MSC_VER
+#include <sys/time.h>
+#include <unistd.h>
+#endif
+#include <errno.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#include "3rdparty/libmodbus/src/modbus.h"
+
+
+// #define DBG_UI  // 仅调试UI
+
+
+
+#define MODBUS_BITS_NB              (0x01FF) // 输出线圈(uint8_t)个数
+#define MODBUS_INPUT_BITS_NB        (0x01FF) // 输入线圈(uint8_t)个数
+#define MODBUS_REGISTERS_NB         (0x01FF) // 保持寄存器(uint16_t)个数
+#define MODBUS_INPUT_REGISTERS_NB   (0x01FF) // 输入寄存器(uint16_t)个数
+
+#define MODBUS_TCP_IP_SRV_PORT      (502)    // 端口号
+#define MODBUS_STRING_ADDRESS_LENGTH (4)     // 字符串地址占用长度 (字节数 = 长度 * 2)
+
+enum MODBUS_TCP_STA : int {
+    MODBUS_TCP_STA_UNKNOW,
+    MODBUS_TCP_STA_FAILE,
+    MODBUS_TCP_STA_SUCCESS,
+};
+
+void test();
+void modbusProcess();
+int getModbusMapPtr(modbus_mapping_t *_mb_mapping);
+int getModbusTcpSta();
+
+
+#endif // MODBUS_TCP_USR_H

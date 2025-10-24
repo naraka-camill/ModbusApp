@@ -2,17 +2,17 @@
 #define MODBUS_POLL_H
 
 #include <QMainWindow>
+#include <QLabel>
+#include <QPushButton>
 #include <thread>
+#include <QResizeEvent>
+#include <QRect>
+#include <QWidget>
+#include <QList>
+#include <QMap>
+#include <QTimer>
 
-#include "3rdparty/libmodbus/src/modbus.h"
-
-#define MODBUS_BITS_NB              (0x01FF) // 输出线圈(uint8_t)个数
-#define MODBUS_INPUT_BITS_NB        (0x01FF) // 输入线圈(uint8_t)个数
-#define MODBUS_REGISTERS_NB         (0x01FF) // 保持寄存器(uint16_t)个数
-#define MODBUS_INPUT_REGISTERS_NB   (0x01FF) // 输入寄存器(uint16_t)个数
-
-#define MODBUS_TCP_IP_SRV_PORT      (502)    // 端口号
-#define MODBUS_STRING_ADDRESS_LENGTH (4)     // 字符串地址占用长度 (字节数 = 长度 * 2)
+#include "modbus_tcp_usr/modbus_tcp_usr.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -28,9 +28,20 @@ public:
     modbusPoll(QWidget *parent = nullptr);
     ~modbusPoll();
 
+
+
 private:
     Ui::modbusPoll *ui;
-
     std::thread *modbusPollProcess;
+    modbus_mapping_t *mbPtr;
+    int prevTcpSta = MODBUS_TCP_STA_UNKNOW;
+
+    QLabel *labAppSta;
+    QLabel *labTcpSta;
+
+    int init();
+    int showDefaultUi();
+    void update();
+    void updateTcpSta();
 };
 #endif // MODBUS_POLL_H
