@@ -30,8 +30,8 @@
 {
     background: rgb(230, 230, 230);
     font-size: 15px;
-border: 1px solid #000000;
-border-radius: 8px;
+border: 1px solid #a5bfda;
+border-radius: 0px;
 
 }
 
