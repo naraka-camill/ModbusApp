@@ -1,5 +1,5 @@
 #include "modbus_poll/modbus_poll.h"
-
+#include <QFontDatabase>
 #include <QApplication>
 
 int main(int argc, char *argv[])

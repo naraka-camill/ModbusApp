@@ -10,7 +10,6 @@ modbusPoll::modbusPoll(QWidget *parent)
     modbusPollProcess = new std::thread(modbusProcess);
     modbusPollProcess->detach();
 
-    showDefaultUi();
     init();
 }
 
@@ -20,7 +19,12 @@ modbusPoll::~modbusPoll()
 }
 
 int modbusPoll::init()
-{
+{   
+    // 初始化UI
+    showDefaultUi();
+    // 信号连接
+    connectInit();
+
     // 初始化modbus地址
     while (getModbusMapPtr(mbPtr) != 0);
     labAppSta->setText("缓存初始化完成");
@@ -61,6 +65,21 @@ int modbusPoll::showDefaultUi()
 
     return 0;
 }
+
+int modbusPoll::connectInit()
+{
+    connect(ui->pushButton_1, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(0); });
+    connect(ui->pushButton_2, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(1); });
+    connect(ui->pushButton_3, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(2); });
+    connect(ui->pushButton_4, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(3); });
+    connect(ui->pushButton_5, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(4); });
+
+    return 0;
+}
+
+
+
+
 
 void modbusPoll::update()
 {

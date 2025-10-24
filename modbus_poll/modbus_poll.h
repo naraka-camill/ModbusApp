@@ -41,6 +41,7 @@ private:
 
     int init();
     int showDefaultUi();
+    int connectInit();
     void update();
     void updateTcpSta();
 };

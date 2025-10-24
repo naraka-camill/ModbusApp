@@ -1,7 +1,9 @@
 #include "modbus_tcp_usr.h"
 
 modbus_mapping_t *mb_mapping = nullptr;
+modbus_t *ctx = nullptr;
 int tcpSta = MODBUS_TCP_STA_UNKNOW;
+std::mutex mutex;
 
 int getModbusMapPtr(modbus_mapping_t *_mb_mapping)
 {
@@ -36,7 +38,7 @@ void modbusProcess()
     return;
 #endif // DBG_UI
 
-    modbus_t *ctx = modbus_new_tcp("192.168.2.123", MODBUS_TCP_IP_SRV_PORT);
+    ctx = modbus_new_tcp("192.168.2.123", MODBUS_TCP_IP_SRV_PORT);
     modbus_set_response_timeout(ctx, 3, 0); // 3秒超时
     modbus_set_slave(ctx, 1);
     modbus_set_debug(ctx, 1); //开启调试信息
@@ -52,12 +54,30 @@ void modbusProcess()
         printf("[code:%d] 已连接\n", ret);
 
         for (;;) {
+            int rc; 
             Sleep(200);
-            int rc = modbus_read_bits(ctx, 0x001B, 8, mb_mapping->tab_bits);
+            mutex.lock();
+            rc = modbus_read_input_bits(ctx, 0x0000, MODBUS_INPUT_BITS_NB, mb_mapping->tab_input_bits);
+            mutex.unlock();
+
+            Sleep(200);
+            mutex.lock();
+            rc = modbus_read_bits(ctx, 0x0000, MODBUS_BITS_NB, mb_mapping->tab_bits);
+            mutex.unlock();
+
+            Sleep(200);
+            mutex.lock();
+            rc = modbus_read_registers(ctx, 0x0000, MODBUS_REGISTERS_NB, mb_mapping->tab_registers);
+            mutex.unlock();
+
+            Sleep(200);
+            mutex.lock();
+            rc = modbus_read_input_registers(ctx, 0x0000, MODBUS_INPUT_REGISTERS_NB, mb_mapping->tab_input_registers);
+            mutex.unlock();
+
             if (rc < 0) {
                 tcpSta = MODBUS_TCP_STA_FAILE;
-                printf("已断开\n");
-                printf("[code:%d] %s\n", rc, modbus_strerror(errno));
+                printf("[code:%d] 已断开，%s\n", rc, modbus_strerror(errno));
                 break;
             }
         }
@@ -66,6 +86,22 @@ void modbusProcess()
     modbus_mapping_free(mb_mapping);
     modbus_close(ctx);
     modbus_free(ctx);
+}
+
+int writeModbusBit(int coilAddr, int status)
+{
+    if (ctx == nullptr) {
+        printf("通信未建立连接");
+        return -1;
+    }
+    mutex.lock();
+    int ret = modbus_write_bit(ctx, coilAddr, status);
+    mutex.unlock();
+
+    if (ret < 0) {
+        printf("[code:%d] 写入[0x%4X]=%d 失败，%s\n", coilAddr, status, ret, modbus_strerror(errno));
+    }
+    return ret;
 }
 
 void test()
