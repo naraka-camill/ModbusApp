@@ -5,7 +5,7 @@ modbus_t *ctx = nullptr;
 int tcpSta = MODBUS_TCP_STA_UNKNOW;
 std::mutex mutex;
 
-int getModbusMapPtr(modbus_mapping_t *_mb_mapping)
+int getModbusMapPtr(modbus_mapping_t *&_mb_mapping)
 {
     if (mb_mapping == nullptr) {
         printf("Modbus内存正在初始化\n");
@@ -91,7 +91,7 @@ void modbusProcess()
 int writeModbusBit(int coilAddr, int status)
 {
     if (ctx == nullptr) {
-        printf("通信未建立连接");
+        printf("通信未建立连接\n");
         return -1;
     }
     mutex.lock();
@@ -99,10 +99,36 @@ int writeModbusBit(int coilAddr, int status)
     mutex.unlock();
 
     if (ret < 0) {
-        printf("[code:%d] 写入[0x%4X]=%d 失败，%s\n", coilAddr, status, ret, modbus_strerror(errno));
+        printf("[code:%d] 写入线圈[0x%4X]=%d 失败，%s\n", coilAddr, status, ret, modbus_strerror(errno));
+    } else {
+        printf("写入线圈[0x%4X]=%d\n", coilAddr, status);
     }
     return ret;
 }
+
+int writeModbusReg(int addr, int nb, const uint16_t *data)
+{
+    if (ctx == nullptr) {
+        printf("通信未建立连接\n");
+        return -1;
+    }
+
+    mutex.lock();
+    int ret = modbus_write_registers(ctx, addr, nb, data);
+    mutex.unlock();
+
+    if (ret < 0) {
+        printf("[code:%d] 写入寄存器[0x%4X]*%d 失败，%s\n", addr, nb, ret, modbus_strerror(errno));
+    } else {
+        printf("从[0x%4X]写入%d个值:", addr, nb);
+        for (int i = 0; i < nb; i++) {
+            printf("0x%2X ", data[i]);
+        }
+    }
+    return ret;
+}
+
+
 
 void test()
 {

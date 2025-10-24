@@ -36,8 +36,10 @@ enum MODBUS_TCP_STA : int {
 
 void test();
 void modbusProcess();
-int getModbusMapPtr(modbus_mapping_t *_mb_mapping);
+int getModbusMapPtr(modbus_mapping_t *&_mb_mapping);
 int getModbusTcpSta();
 
+int writeModbusBit(int coilAddr, int status);
+int writeModbusReg(int addr, int nb, const uint16_t *data);
 
 #endif // MODBUS_TCP_USR_H

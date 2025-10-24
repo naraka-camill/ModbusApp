@@ -24,21 +24,34 @@ int modbusPoll::init()
     showDefaultUi();
     // 信号连接
     connectInit();
+    // 获取控件
+    initUICache();
 
     // 初始化modbus地址
-    while (getModbusMapPtr(mbPtr) != 0);
+    while (mbPtr == nullptr) { getModbusMapPtr(mbPtr); }
     labAppSta->setText("缓存初始化完成");
 
     // 创建周期函数
     QTimer *timer1 = new QTimer(this);
+    connect(timer1, &QTimer::timeout, [&]() { update(); });
     timer1->start(200);
-    connect(timer1, &QTimer::timeout, [&]() {
-        update();
-    });
 
     return 0;
 }
 
+int modbusPoll::initUICache()
+{
+    // label_DI_0 label_DI_1 ...
+    const QString lb_MatchName = "label_DI_";
+    for (int i = 0; i <= DI_NUM; i++) {
+        QString lb_fullName = lb_MatchName + QString::number(i);
+        QLabel *lb = ui->tw_DI->findChild<QLabel *>(lb_fullName);
+        lb_DIVec.push_back(lb);
+    }
+
+
+    return 0;
+}
 
 int modbusPoll::showDefaultUi()
 {
@@ -84,6 +97,10 @@ int modbusPoll::connectInit()
 void modbusPoll::update()
 {
     updateTcpSta();
+    updateDISta();
+    updateDOSta();
+    updateInputReg();
+    updateReg();
 }
 
 
@@ -100,4 +117,49 @@ void modbusPoll::updateTcpSta()
     } else if (tcpSta == MODBUS_TCP_STA_FAILE) {
         labAppSta->setText("断开");
     }
+}
+
+
+
+void modbusPoll::updateDISta()
+{
+    static QString qssYellow = "background:yellow;";
+    static QString qssNone = "";
+
+    static int prevSta[MODBUS_INPUT_BITS_NB];
+
+    for (int i = 0; i < (int)lb_DIVec.size(); i++) {
+        QLabel *label = lb_DIVec[i];
+        int sta = mbPtr->tab_input_bits[i];
+        if (label == nullptr) { continue; }
+        if (prevSta[i] == sta) { continue; }
+
+        if (sta) {
+            label->setStyleSheet(qssYellow);
+        } else {
+            label->setStyleSheet(qssNone);
+        }
+    }
+
+}
+
+
+
+void modbusPoll::updateDOSta()
+{
+
+}
+
+
+
+void modbusPoll::updateInputReg()
+{
+
+}
+
+
+
+void modbusPoll::updateReg()
+{
+
 }
