@@ -81,7 +81,7 @@ int modbusPoll::showDefaultUi()
 
 int modbusPoll::connectInit()
 {
-    connect(ui->pushButton_1, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(0); });
+    connect(ui->pushButton_1, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(0); /* mbPtr->tab_input_bits[0] = !mbPtr->tab_input_bits[0]; */});
     connect(ui->pushButton_2, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(1); });
     connect(ui->pushButton_3, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(2); });
     connect(ui->pushButton_4, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(3); });
@@ -133,6 +133,7 @@ void modbusPoll::updateDISta()
         int sta = mbPtr->tab_input_bits[i];
         if (label == nullptr) { continue; }
         if (prevSta[i] == sta) { continue; }
+        prevSta[i] = sta;
 
         if (sta) {
             label->setStyleSheet(qssYellow);
