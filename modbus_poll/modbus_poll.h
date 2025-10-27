@@ -17,7 +17,67 @@
 
 
 #define DI_NUM (84)
-#define DO_NUM (99)
+#define DO_NUM (80)
+
+enum _AXIS {
+    AXIS_Y,
+    AXIS_MX,
+    AXIS_MZ,
+    AXIS_SX,
+    AXIS_SZ,
+    AXIS_NUM,
+};
+
+enum class MB_DATA_TYPE : int {
+    INT16,
+    UINT16,
+    INT32,
+    UINT32,
+    INT64,
+    UINT64,
+    FLOAT32,
+    DOUBLE64,
+    STRING,
+};
+
+enum UI_TYPE {
+    UI_NONE,
+    UI_LCD_NUM,
+    UI_LABEL,
+};
+
+struct RegData
+{
+    double axisPos[AXIS_NUM];
+    double axisRpm[AXIS_NUM];
+    double axisAcc[AXIS_NUM];
+    double axisLoad[AXIS_NUM];
+    uint32_t axisErr[AXIS_NUM];
+
+    int ctrlSta;
+    int workMode;
+
+    float takeOutTime;
+    float moldingTime;
+    float timePeriod;
+    float predProdNum;
+    float rejectNum;
+    float takeOutTimes;
+
+    int orgModeSpd;
+    int manualModeSpd;
+    int autoModeSpd;
+};
+
+struct MbAdsInfo {
+    MB_DATA_TYPE dataType;
+    void *dataPtr; 
+    UI_TYPE uiType; 
+    void *uiPtr;
+
+    MbAdsInfo(MB_DATA_TYPE _dataType, void *_dataPtr, UI_TYPE _uiType, void *_uiPtr) 
+    : dataType(_dataType), dataPtr(_dataPtr), uiType(_uiType), uiPtr(_uiPtr) {}
+};
 
 
 
@@ -47,7 +107,12 @@ private:
     QLabel *labTcpSta;
 
     std::vector<QLabel *> lb_DIVec;
-    std::vector<QLabel *> lb_DOVec;
+    std::vector<QPushButton *> pb_DOVec;
+    RegData regData;
+
+    //          地址      数据类型
+    std::map<uint16_t, MbAdsInfo> inputRegMap;
+    std::map<uint16_t, MbAdsInfo> regMap;
 
     int init();
     int initUICache();

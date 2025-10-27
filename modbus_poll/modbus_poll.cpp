@@ -1,6 +1,11 @@
 #include "modbus_poll.h"
 #include "ui_modbus_poll.h"
 
+
+#define UI_BACKGROUND_YELLOW ("background:yellow;")
+#define UI_BACKGROUND_NONE   ("")
+
+
 modbusPoll::modbusPoll(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::modbusPoll)
@@ -34,7 +39,7 @@ int modbusPoll::init()
     // 创建周期函数
     QTimer *timer1 = new QTimer(this);
     connect(timer1, &QTimer::timeout, [&]() { update(); });
-    timer1->start(200);
+    timer1->start(500);
 
     return 0;
 }
@@ -49,6 +54,64 @@ int modbusPoll::initUICache()
         lb_DIVec.push_back(lb);
     }
 
+    //  pb_DO_0 pb_DO_1 ...
+    const QString pb_MatchName = "pb_DO_";
+    for (int i = 0; i <= DO_NUM; i++) {
+        QString pb_fullName = pb_MatchName + QString::number(i);
+        QPushButton *pb = ui->tw_DO->findChild<QPushButton *>(pb_fullName);
+        pb_DOVec.push_back(pb);
+    }
+
+    
+    // 输入寄存器地址映射类型
+    inputRegMap = {
+        {0x0000, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisPos[AXIS_Y], UI_LCD_NUM, ui->lcdNum_pos_1)},
+        {0x0004, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisPos[AXIS_MX], UI_LCD_NUM, ui->lcdNum_pos_2)},
+        {0x0008, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisPos[AXIS_MZ], UI_LCD_NUM, ui->lcdNum_pos_3)},
+        {0x000C, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisPos[AXIS_SX], UI_LCD_NUM, ui->lcdNum_pos_4)},
+        {0x0010, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisPos[AXIS_SZ], UI_LCD_NUM, ui->lcdNum_pos_5)},
+        // 运行状态码
+        {0x0014, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.ctrlSta, UI_LABEL, ui->label_ctrlSta)},
+        // 转速 rpm
+        {0x0016, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.axisRpm[AXIS_Y], UI_LCD_NUM, ui->lcdNum_rpm_1)},
+        {0x001A, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.axisRpm[AXIS_MX], UI_LCD_NUM, ui->lcdNum_rpm_2)},
+        {0x001E, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.axisRpm[AXIS_MZ], UI_LCD_NUM, ui->lcdNum_rpm_3)},
+        {0x0022, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.axisRpm[AXIS_SX], UI_LCD_NUM, ui->lcdNum_rpm_4)},
+        {0x0026, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.axisRpm[AXIS_SZ], UI_LCD_NUM, ui->lcdNum_rpm_5)},
+        // 加速度 m/(s^2)
+        {0x002A, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisAcc[AXIS_Y], UI_LCD_NUM, ui->lcdNum_acc_1)},
+        {0x002E, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisAcc[AXIS_MX], UI_LCD_NUM, ui->lcdNum_acc_2)},
+        {0x0032, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisAcc[AXIS_MZ], UI_LCD_NUM, ui->lcdNum_acc_3)},
+        {0x0036, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisAcc[AXIS_SX], UI_LCD_NUM, ui->lcdNum_acc_4)},
+        {0x003A, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisAcc[AXIS_SZ], UI_LCD_NUM, ui->lcdNum_acc_5)},
+        // 轴错误码（轴警报码）
+        {0x003E, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_Y], UI_LABEL, ui->label_alarm)},
+        {0x0040, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_MX], UI_LABEL, ui->label_alarm)},
+        {0x0042, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_MZ], UI_LABEL, ui->label_alarm)},
+        {0x0044, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_SX], UI_LABEL, ui->label_alarm)},
+        {0x0046, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_SZ], UI_LABEL, ui->label_alarm)},
+        // 生产管理
+        {0x0048, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.takeOutTime, UI_LABEL, ui->label_takeOutTime)},
+        {0x004A, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.moldingTime, UI_LABEL, ui->label_moldingTime)},
+        {0x004C, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.timePeriod, UI_LABEL, ui->label_timePeriod)},
+        {0x004E, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.predProdNum, UI_LABEL, ui->label_predProgNum)},
+        {0x0050, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.rejectNum, UI_LABEL, ui->label_rejectNum)},
+        {0x0052, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.takeOutTimes, UI_LABEL, ui->label_takeOutTimes)},
+        // 挡位模式
+        {0x0054, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.workMode, UI_LABEL, ui->label_mode)},
+        // 负载率
+        {0x0056, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.axisLoad[AXIS_Y], UI_LCD_NUM, ui->lcdNum_load_1)},
+        {0x0058, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.axisLoad[AXIS_MX], UI_LCD_NUM, ui->lcdNum_load_2)},
+        {0x005A, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.axisLoad[AXIS_MZ], UI_LCD_NUM, ui->lcdNum_load_3)},
+        {0x005C, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.axisLoad[AXIS_SX], UI_LCD_NUM, ui->lcdNum_load_4)},
+        {0x005E, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.axisLoad[AXIS_SZ], UI_LCD_NUM, ui->lcdNum_load_5)},
+    };
+
+    regMap = {
+        {0x0000, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.orgModeSpd, UI_LCD_NUM, ui->lcdNum_orgSpdPec)},
+        {0x0002, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.manualModeSpd, UI_LCD_NUM, ui->lcdNum_ManuSpdPec)},
+        {0x0004, MbAdsInfo(MB_DATA_TYPE::INT32, &regData.autoModeSpd, UI_LCD_NUM, ui->lcdNum_AutoSpdPec)},
+    };
 
     return 0;
 }
@@ -56,6 +119,9 @@ int modbusPoll::initUICache()
 int modbusPoll::showDefaultUi()
 {
     ui->stackedWidget->setCurrentIndex(0);
+    ui->tw_DI->setCurrentIndex(0);
+    ui->tw_DO->setCurrentIndex(0);
+
     const QString styleSheetView = "background: #cdcdcd; border: 0px solid #e6e6e6;border-radius: 6px;";
     const QString styleSheetText = "background: #e6e6e6; border: 0px solid #e6e6e6;border-radius: 0px;";
 
@@ -123,9 +189,6 @@ void modbusPoll::updateTcpSta()
 
 void modbusPoll::updateDISta()
 {
-    static QString qssYellow = "background:yellow;";
-    static QString qssNone = "";
-
     static int prevSta[MODBUS_INPUT_BITS_NB];
 
     for (int i = 0; i < (int)lb_DIVec.size(); i++) {
@@ -136,19 +199,32 @@ void modbusPoll::updateDISta()
         prevSta[i] = sta;
 
         if (sta) {
-            label->setStyleSheet(qssYellow);
+            label->setStyleSheet(UI_BACKGROUND_YELLOW);
         } else {
-            label->setStyleSheet(qssNone);
+            label->setStyleSheet(UI_BACKGROUND_NONE);
         }
     }
-
 }
 
 
 
 void modbusPoll::updateDOSta()
 {
+    static int prevSta[MODBUS_BITS_NB];
 
+    for (int i = 0; i < (int)pb_DOVec.size(); i++) {
+        QPushButton *pb = pb_DOVec[i];
+        int sta = mbPtr->tab_bits[i];
+        if (pb == nullptr) { continue; }
+        if (prevSta[i] == sta) { continue; }
+        prevSta[i] = sta;
+
+        if (sta) {
+            pb->setStyleSheet(UI_BACKGROUND_YELLOW);
+        } else {
+            pb->setStyleSheet(UI_BACKGROUND_NONE);
+        }
+    }
 }
 
 
