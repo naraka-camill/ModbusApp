@@ -368,7 +368,7 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
        <string notr="true"/>
       </property>
       <property name="currentIndex">
-       <number>2</number>
+       <number>4</number>
       </property>
       <widget class="QWidget" name="page_1">
        <layout class="QGridLayout" name="gridLayout">
@@ -1622,7 +1622,7 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
         <item row="0" column="0">
          <widget class="QTabWidget" name="tw_DO">
           <property name="currentIndex">
-           <number>0</number>
+           <number>1</number>
           </property>
           <widget class="QWidget" name="tab">
            <attribute name="title">
@@ -3618,7 +3618,7 @@ border-radius: 0px;
            <string notr="true">background:rgb(247, 206, 255);</string>
           </property>
           <property name="text">
-           <string>自动</string>
+           <string>手动模式</string>
           </property>
           <property name="alignment">
            <set>Qt::AlignCenter</set>
@@ -3667,6 +3667,9 @@ border-radius: 0px;
       </widget>
       <widget class="QWidget" name="page_5">
        <layout class="QGridLayout" name="gridLayout_32">
+        <property name="spacing">
+         <number>3</number>
+        </property>
         <item row="3" column="1" colspan="2">
          <widget class="QLCDNumber" name="lcdNum_AutoSpdPec">
           <property name="sizePolicy">
@@ -3915,6 +3918,9 @@ QSpinBox:hover {
           <property name="alignment">
            <set>Qt::AlignCenter</set>
           </property>
+          <property name="minimum">
+           <number>1</number>
+          </property>
           <property name="maximum">
            <number>100</number>
           </property>
@@ -3923,6 +3929,9 @@ QSpinBox:hover {
           </property>
           <property name="stepType">
            <enum>QAbstractSpinBox::DefaultStepType</enum>
+          </property>
+          <property name="value">
+           <number>10</number>
           </property>
          </widget>
         </item>
@@ -3960,6 +3969,9 @@ QSpinBox:hover {
           <property name="alignment">
            <set>Qt::AlignCenter</set>
           </property>
+          <property name="minimum">
+           <number>1</number>
+          </property>
           <property name="maximum">
            <number>100</number>
           </property>
@@ -3968,6 +3980,9 @@ QSpinBox:hover {
           </property>
           <property name="stepType">
            <enum>QAbstractSpinBox::DefaultStepType</enum>
+          </property>
+          <property name="value">
+           <number>10</number>
           </property>
          </widget>
         </item>
@@ -4005,6 +4020,9 @@ QSpinBox:hover {
           <property name="alignment">
            <set>Qt::AlignCenter</set>
           </property>
+          <property name="minimum">
+           <number>1</number>
+          </property>
           <property name="maximum">
            <number>100</number>
           </property>
@@ -4013,6 +4031,9 @@ QSpinBox:hover {
           </property>
           <property name="stepType">
            <enum>QAbstractSpinBox::DefaultStepType</enum>
+          </property>
+          <property name="value">
+           <number>10</number>
           </property>
          </widget>
         </item>
@@ -4046,13 +4067,13 @@ QSpinBox:hover {
            <string>设定</string>
           </property>
           <property name="checkable">
-           <bool>true</bool>
+           <bool>false</bool>
           </property>
           <property name="autoRepeat">
            <bool>false</bool>
           </property>
           <property name="autoExclusive">
-           <bool>true</bool>
+           <bool>false</bool>
           </property>
          </widget>
         </item>
@@ -4086,13 +4107,13 @@ QSpinBox:hover {
            <string>设定</string>
           </property>
           <property name="checkable">
-           <bool>true</bool>
+           <bool>false</bool>
           </property>
           <property name="autoRepeat">
            <bool>false</bool>
           </property>
           <property name="autoExclusive">
-           <bool>true</bool>
+           <bool>false</bool>
           </property>
          </widget>
         </item>
@@ -4126,13 +4147,13 @@ QSpinBox:hover {
            <string>设定</string>
           </property>
           <property name="checkable">
-           <bool>true</bool>
+           <bool>false</bool>
           </property>
           <property name="autoRepeat">
            <bool>false</bool>
           </property>
           <property name="autoExclusive">
-           <bool>true</bool>
+           <bool>false</bool>
           </property>
          </widget>
         </item>

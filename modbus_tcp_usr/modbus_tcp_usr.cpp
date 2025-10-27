@@ -52,25 +52,35 @@ void modbusProcess()
         }
         tcpSta = MODBUS_TCP_STA_SUCCESS;
         printf("[code:%d] 已连接\n", ret);
+        
 
         for (;;) {
+            
+            // 测试极限响应速度
+            // static uint8_t sta[16] = {0};
+            // for (int i = 0; i < 16; i++) {
+            //     sta[i] = !sta[i];
+            // }
+            // modbus_write_bits(ctx, 23, 16, sta);
+            // continue;
+            
             int rc; 
-            Sleep(200);
+            Sleep(MODBUS_RATE_MS);
             mutex.lock();
             rc = modbus_read_input_bits(ctx, 0x0000, MODBUS_READ_INPUT_BITS, mb_mapping->tab_input_bits);
             mutex.unlock();
 
-            Sleep(200);
+            Sleep(MODBUS_RATE_MS);
             mutex.lock();
             rc = modbus_read_bits(ctx, 0x0000, MODBUS_READ_BITS, mb_mapping->tab_bits);
             mutex.unlock();
 
-            Sleep(200);
+            Sleep(MODBUS_RATE_MS);
             mutex.lock();
             rc = modbus_read_registers(ctx, 0x0000, MODBUS_READ_REG, mb_mapping->tab_registers);
             mutex.unlock();
 
-            Sleep(200);
+            Sleep(MODBUS_RATE_MS);
             mutex.lock();
             rc = modbus_read_input_registers(ctx, 0x0000, MODBUS_READ_INPUT_REG, mb_mapping->tab_input_registers);
             mutex.unlock();
@@ -99,9 +109,9 @@ int writeModbusBit(int coilAddr, int status)
     mutex.unlock();
 
     if (ret < 0) {
-        printf("[code:%d] 写入线圈[0x%4X]=%d 失败，%s\n", coilAddr, status, ret, modbus_strerror(errno));
+        printf("[code:%d] 写入线圈[0x%04X]=%d 失败，%s\n", coilAddr, status, ret, modbus_strerror(errno));
     } else {
-        printf("写入线圈[0x%4X]=%d\n", coilAddr, status);
+        printf("写入线圈[0x%04X]=%d\n", coilAddr, status);
     }
     return ret;
 }
@@ -118,13 +128,14 @@ int writeModbusReg(int addr, int nb, const uint16_t *data)
     mutex.unlock();
 
     if (ret < 0) {
-        printf("[code:%d] 写入寄存器[0x%4X]*%d 失败，%s\n", addr, nb, ret, modbus_strerror(errno));
+        printf("[code:%d] 写入寄存器[0x%04X]*%d 失败，%s\n", addr, nb, ret, modbus_strerror(errno));
     } else {
-        printf("从[0x%4X]写入%d个值:", addr, nb);
+        printf("从[0x%04X]写入%d个值:", addr, nb);
         for (int i = 0; i < nb; i++) {
-            printf("0x%2X ", data[i]);
+            printf("0x%04X ", data[i]);
         }
     }
+    printf("\n");
     return ret;
 }
 

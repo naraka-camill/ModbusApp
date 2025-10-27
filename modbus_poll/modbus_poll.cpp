@@ -33,12 +33,12 @@ int modbusPoll::init()
 
     // 初始化modbus地址
     while (mbPtr == nullptr) { getModbusMapPtr(mbPtr); }
-    labAppSta->setText("缓存初始化完成");
+    labAppSta->setText("待机");
 
     // 创建周期函数
     QTimer *timer1 = new QTimer(this);
     connect(timer1, &QTimer::timeout, [&]() { update(); });
-    timer1->start(500);
+    timer1->start(UI_RATE_MS);
 
     return 0;
 }
@@ -158,25 +158,36 @@ int modbusPoll::connectInit()
     
     connect(ui->pb_setOrgSpd, &QPushButton::clicked, [&](){
         int val = ui->spinBox_orgSpdPec->value();
+        val = val * 100;
         uint16_t data[2];
         MODBUS_SET_INT32_TO_INT16(data, 0, val);
         writeModbusReg(ADDR_ORG_SPD, 2, data);
     });
     connect(ui->pb_setManuSpd, &QPushButton::clicked, [&](){
         int val = ui->spinBox_ManuSpdPec->value();
+        val = val * 100;
         uint16_t data[2];
         MODBUS_SET_INT32_TO_INT16(data, 0, val);
         writeModbusReg(ADDR_MANU_SPD, 2, data);
     });
     connect(ui->pb_setAutoSpd, &QPushButton::clicked, [&](){
         int val = ui->spinBox_AutoSpdPec->value();
+        val = val * 100;
         uint16_t data[2];
         MODBUS_SET_INT32_TO_INT16(data, 0, val);
         writeModbusReg(ADDR_AUTO_SPD, 2, data);
     });
 
     // DO
-    
+    for (int i = 0; i < DO_NUM; i++) {
+        QPushButton *pb = pb_DOVec[i];
+        if (pb == nullptr) { continue; }
+
+        connect(pb, &QPushButton::clicked, [=](){
+            int sta = mbPtr->tab_bits[i];
+            writeModbusBit(i, !sta);
+        });
+    }
 
 
     return 0;
@@ -203,11 +214,11 @@ void modbusPoll::updateTcpSta()
     prevTcpSta = tcpSta;
 
     if (tcpSta == MODBUS_TCP_STA_UNKNOW) {
-        labAppSta->setText("未知");
+        labTcpSta->setText("未知");
     } else if (tcpSta == MODBUS_TCP_STA_SUCCESS) {
-        labAppSta->setText("已连接");
+        labTcpSta->setText("已连接");
     } else if (tcpSta == MODBUS_TCP_STA_FAILE) {
-        labAppSta->setText("断开");
+        labTcpSta->setText("断开");
     }
 }
 
@@ -273,7 +284,7 @@ void modbusPoll::updateInputReg()
 
         switch (dataType) {
             case MB_DATA_TYPE::INT16: 
-            case MB_DATA_TYPE::UINT16: 
+            case MB_DATA_TYPE::UINT16: offsetAddr = 0; break;
             case MB_DATA_TYPE::INT32: 
             case MB_DATA_TYPE::UINT32: 
             case MB_DATA_TYPE::FLOAT32:  offsetAddr = 2; break;
@@ -337,12 +348,19 @@ void modbusPoll::updateInputReg()
 #define ADDR_PRODUCT_MANAGE_BEGIN (0x0048)
 #define ADDR_PRODUCT_MANAGE_END   (0x0052)
 
+#define ADDR_AXIS_POS_BEGIN (0x0000)
+#define ADDR_AXIS_POS_END   (0x0010)
+
+
 void modbusPoll::dealInputRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void* data, UI_TYPE uiType, void *uiPtr)
 {
     if (uiType == UI_LCD_NUM) {
         QLCDNumber *lcdNum = (QLCDNumber *)uiPtr;
         if (dataType == MB_DATA_TYPE::DOUBLE64) {
             double val = *((double *)data);
+            if (ADDR_AXIS_POS_BEGIN <= addr && addr <=ADDR_AXIS_POS_END) {
+                val = val * 100.0;
+            }
             if (abs(val) < 0.01)
                 val = 0.0;
             lcdNum->display(val);
@@ -358,9 +376,9 @@ void modbusPoll::dealInputRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void
         }
     } else if (uiType == UI_LABEL) {
         QLabel *label = (QLabel *)uiPtr;
+        QString text;
         if (addr == ADDR_CTRL_STA) {
             int ctrlSta = regData.ctrlSta;
-            QString text;
             switch (ctrlSta) {
                 case POWER_AGAIN:     text = "需断电并【等待30秒】再上电"; break;
                 case NOT_CONN:        text = "未连接控制器"; break;
@@ -376,19 +394,15 @@ void modbusPoll::dealInputRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void
                 case AUTO_CTRL_RUN:   text = "自动运转运行中"; break;
                 default:              text = "无状态"; break;
             }
-            label->setText(text);
         } else if (addr == ADDR_WORK_MODE) {
             int mode = regData.workMode;
-            QString text;
             switch (mode) {
                 case WOKR_MODE_MANUAL: text = "手动模式"; break;
                 case WOKR_MODE_AUTO:   text = "自动模式"; break;
                 case WOKR_MODE_ORG:    text = "原点复归"; break;
                 default:               text = "无状态"; break;
             }
-            label->setText(text);
         } else if (ADDR_ALARM_BEGIN <= addr && addr <= ADDR_ALARM_END) {
-            QString text;
             bool isErr = false;
             for (int i = AXIS_Y; i < AXIS_NUM; i++) {
                 if (regData.axisErr[i] != 0) {
@@ -400,20 +414,17 @@ void modbusPoll::dealInputRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void
             if (!isErr) {
                 text = "无警报";
             }
-            label->setText(text);
 
         } else if (ADDR_PRODUCT_MANAGE_BEGIN <= addr && addr <= ADDR_PRODUCT_MANAGE_END) {
-            QString text;
             if (dataType == MB_DATA_TYPE::INT32) {
                 text = QString::number(*((int32_t *)data));
             } else if (dataType == MB_DATA_TYPE::FLOAT32) {
                 text = QString::number(*((float *)data));
             }
-            label->setText(text);
         } else {
             QString text = QString::number(*((int32_t *)data));
-            label->setText(text);
         }
+        label->setText(text);
     }
 }
 
@@ -432,7 +443,7 @@ void modbusPoll::updateReg()
         void *uiPtr = mbAdsInfo.uiPtr;
 
         int offsetAddr;
-        uint16_t *mbData = &(mbPtr->tab_input_registers[addr]);
+        uint16_t *mbData = &(mbPtr->tab_registers[addr]);
         uint16_t *prevMbData = &(prevReg[addr]);
 
         switch (dataType) {
@@ -491,20 +502,28 @@ void modbusPoll::updateReg()
     }
 }
 
-
+#define ADDR_MODE_SPD_BEGIN   (0x0000)
+#define ADDR_MODE_SPD_END     (0x0004)
 void modbusPoll::dealRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void* data, UI_TYPE uiType, void *uiPtr)
 {
     if (uiType == UI_LCD_NUM) {
         QLCDNumber *lcdNum = (QLCDNumber *)uiPtr;
-        if (dataType == MB_DATA_TYPE::DOUBLE64)
+        if (dataType == MB_DATA_TYPE::DOUBLE64) {
             lcdNum->display(*((double *)data));
-        else if (dataType == MB_DATA_TYPE::INT32)
-            lcdNum->display(*(int32_t *)data);
-        else if (dataType == MB_DATA_TYPE::DOUBLE64)
+        }
+        else if (dataType == MB_DATA_TYPE::INT32) {
+            int val = *((int32_t *)data);
+            if (ADDR_MODE_SPD_BEGIN <= addr && addr <= ADDR_MODE_SPD_END) {
+                val = val / 100;
+            }
+            lcdNum->display(val);
+        }
+        else if (dataType == MB_DATA_TYPE::FLOAT32) {
             lcdNum->display(*(float *)data);
+        }
     } else if (uiType == UI_LABEL) {
         QLabel *label = (QLabel *)uiPtr;
-        QString text = QString::number(*((int32_t *)data));
+        QString text;
         label->setText(text);
     }
 }
