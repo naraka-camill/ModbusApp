@@ -41,7 +41,7 @@ void modbusProcess()
     ctx = modbus_new_tcp("192.168.2.123", MODBUS_TCP_IP_SRV_PORT);
     modbus_set_response_timeout(ctx, 3, 0); // 3秒超时
     modbus_set_slave(ctx, 1);
-    modbus_set_debug(ctx, 1); //开启调试信息
+    // modbus_set_debug(ctx, 1); //开启调试信息
 
     while (1) {
         int ret = modbus_connect(ctx);
@@ -57,22 +57,22 @@ void modbusProcess()
             int rc; 
             Sleep(200);
             mutex.lock();
-            rc = modbus_read_input_bits(ctx, 0x0000, MODBUS_INPUT_BITS_NB, mb_mapping->tab_input_bits);
+            rc = modbus_read_input_bits(ctx, 0x0000, MODBUS_READ_INPUT_BITS, mb_mapping->tab_input_bits);
             mutex.unlock();
 
             Sleep(200);
             mutex.lock();
-            rc = modbus_read_bits(ctx, 0x0000, MODBUS_BITS_NB, mb_mapping->tab_bits);
+            rc = modbus_read_bits(ctx, 0x0000, MODBUS_READ_BITS, mb_mapping->tab_bits);
             mutex.unlock();
 
             Sleep(200);
             mutex.lock();
-            rc = modbus_read_registers(ctx, 0x0000, MODBUS_REGISTERS_NB, mb_mapping->tab_registers);
+            rc = modbus_read_registers(ctx, 0x0000, MODBUS_READ_REG, mb_mapping->tab_registers);
             mutex.unlock();
 
             Sleep(200);
             mutex.lock();
-            rc = modbus_read_input_registers(ctx, 0x0000, MODBUS_INPUT_REGISTERS_NB, mb_mapping->tab_input_registers);
+            rc = modbus_read_input_registers(ctx, 0x0000, MODBUS_READ_INPUT_REG, mb_mapping->tab_input_registers);
             mutex.unlock();
 
             if (rc < 0) {

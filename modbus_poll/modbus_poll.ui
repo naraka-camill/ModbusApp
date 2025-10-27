@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>831</width>
-    <height>716</height>
+    <height>609</height>
    </rect>
   </property>
   <property name="minimumSize">
@@ -368,7 +368,7 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
        <string notr="true"/>
       </property>
       <property name="currentIndex">
-       <number>4</number>
+       <number>2</number>
       </property>
       <widget class="QWidget" name="page_1">
        <layout class="QGridLayout" name="gridLayout">
@@ -2523,7 +2523,14 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
 background: #07c160; border: 0px solid #000000;border-radius: 0px;
 }
 
-</string>
+
+QLCDNumber{  
+/*padding: 1px;  */
+border-style: solid;  
+border: 1px solid gray;  
+border-radius: 0px;  
+/*width:1px;  */
+}  </string>
        </property>
        <layout class="QGridLayout" name="gridLayout_10">
         <property name="leftMargin">
@@ -2549,6 +2556,9 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
             <height>61</height>
            </size>
           </property>
+          <property name="styleSheet">
+           <string notr="true">font-size: 30px;</string>
+          </property>
           <property name="frameShape">
            <enum>QFrame::Box</enum>
           </property>
@@ -2565,7 +2575,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2593,7 +2603,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2640,7 +2650,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2668,7 +2678,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2715,7 +2725,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2743,7 +2753,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2835,7 +2845,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2888,7 +2898,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2938,7 +2948,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2949,6 +2959,12 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
             <width>0</width>
             <height>61</height>
            </size>
+          </property>
+          <property name="font">
+           <font>
+            <family>:/qrc/fonts/HarmonyOS_Sans_SC_Medium.ttf</family>
+            <pointsize>-1</pointsize>
+           </font>
           </property>
           <property name="frameShape">
            <enum>QFrame::Box</enum>
@@ -2966,7 +2982,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -2994,7 +3010,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3066,7 +3082,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3094,7 +3110,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3122,7 +3138,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3150,7 +3166,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3197,7 +3213,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3225,7 +3241,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3253,7 +3269,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3264,6 +3280,14 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
             <width>0</width>
             <height>61</height>
            </size>
+          </property>
+          <property name="font">
+           <font>
+            <family>:/qrc/fonts/HarmonyOS_Sans_SC_Medium.ttf</family>
+            <pointsize>-1</pointsize>
+            <weight>50</weight>
+            <bold>false</bold>
+           </font>
           </property>
           <property name="frameShape">
            <enum>QFrame::Box</enum>
@@ -3281,7 +3305,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3309,7 +3333,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <enum>QLCDNumber::Flat</enum>
           </property>
           <property name="value" stdset="0">
-           <double>123.159999999999997</double>
+           <double>0.000000000000000</double>
           </property>
          </widget>
         </item>
@@ -3643,8 +3667,97 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
       </widget>
       <widget class="QWidget" name="page_5">
        <layout class="QGridLayout" name="gridLayout_32">
-        <item row="0" column="1" colspan="2">
-         <widget class="QLabel" name="label_20">
+        <item row="3" column="1" colspan="2">
+         <widget class="QLCDNumber" name="lcdNum_AutoSpdPec">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="digitCount">
+           <number>3</number>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0" colspan="2">
+         <widget class="QLabel" name="label_70">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>299</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background: rgb(193, 153, 88);</string>
+          </property>
+          <property name="text">
+           <string>警报码(轴号+警报代码)</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1" colspan="2">
+         <widget class="QLCDNumber" name="lcdNum_ManuSpdPec">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="digitCount">
+           <number>3</number>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1" colspan="2">
+         <widget class="QLCDNumber" name="lcdNum_orgSpdPec">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="digitCount">
+           <number>3</number>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="label_21">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>61</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background: #7edafb;</string>
+          </property>
+          <property name="text">
+           <string>手动模式速度(%)</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="4">
+         <widget class="QLabel" name="label_71">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
             <horstretch>0</horstretch>
@@ -3661,7 +3774,7 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
            <string notr="true">background: yellow;</string>
           </property>
           <property name="text">
-           <string>读取</string>
+           <string>设置</string>
           </property>
           <property name="alignment">
            <set>Qt::AlignCenter</set>
@@ -3718,16 +3831,53 @@ background: #07c160; border: 0px solid #000000;border-radius: 0px;
           </property>
          </widget>
         </item>
-        <item row="1" column="1" colspan="2">
-         <widget class="QLCDNumber" name="lcdNum_orgSpdPec">
+        <item row="3" column="0">
+         <widget class="QLabel" name="label_23">
           <property name="sizePolicy">
-           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
           </property>
-          <property name="digitCount">
-           <number>3</number>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>61</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background: #eef6c6;</string>
+          </property>
+          <property name="text">
+           <string>自动模式速度(%)</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1" colspan="2">
+         <widget class="QLabel" name="label_20">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>60</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background: yellow;</string>
+          </property>
+          <property name="text">
+           <string>读取</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
           </property>
          </widget>
         </item>
@@ -3776,44 +3926,6 @@ QSpinBox:hover {
           </property>
          </widget>
         </item>
-        <item row="2" column="0">
-         <widget class="QLabel" name="label_21">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
-          <property name="minimumSize">
-           <size>
-            <width>0</width>
-            <height>61</height>
-           </size>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background: #7edafb;</string>
-          </property>
-          <property name="text">
-           <string>手动模式速度(%)</string>
-          </property>
-          <property name="alignment">
-           <set>Qt::AlignCenter</set>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="1" colspan="2">
-         <widget class="QLCDNumber" name="lcdNum_ManuSpdPec">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
-          <property name="digitCount">
-           <number>3</number>
-          </property>
-         </widget>
-        </item>
         <item row="2" column="3">
          <widget class="QSpinBox" name="spinBox_ManuSpdPec">
           <property name="sizePolicy">
@@ -3856,44 +3968,6 @@ QSpinBox:hover {
           </property>
           <property name="stepType">
            <enum>QAbstractSpinBox::DefaultStepType</enum>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="0">
-         <widget class="QLabel" name="label_23">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
-          <property name="minimumSize">
-           <size>
-            <width>0</width>
-            <height>61</height>
-           </size>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background: #eef6c6;</string>
-          </property>
-          <property name="text">
-           <string>自动模式速度(%)</string>
-          </property>
-          <property name="alignment">
-           <set>Qt::AlignCenter</set>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="1" colspan="2">
-         <widget class="QLCDNumber" name="lcdNum_AutoSpdPec">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
-          <property name="digitCount">
-           <number>3</number>
           </property>
          </widget>
         </item>
@@ -3942,32 +4016,127 @@ QSpinBox:hover {
           </property>
          </widget>
         </item>
-        <item row="4" column="0" colspan="2">
-         <widget class="QLabel" name="label_70">
+        <item row="1" column="4">
+         <widget class="QPushButton" name="pb_setOrgSpd">
           <property name="sizePolicy">
-           <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
           </property>
           <property name="minimumSize">
            <size>
-            <width>0</width>
-            <height>299</height>
+            <width>119</width>
+            <height>55</height>
            </size>
           </property>
-          <property name="styleSheet">
-           <string notr="true">background: rgb(193, 153, 88);</string>
+          <property name="sizeIncrement">
+           <size>
+            <width>0</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="baseSize">
+           <size>
+            <width>105</width>
+            <height>51</height>
+           </size>
           </property>
           <property name="text">
-           <string>警报码(轴号+警报代码)</string>
+           <string>设定</string>
           </property>
-          <property name="alignment">
-           <set>Qt::AlignCenter</set>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="autoRepeat">
+           <bool>false</bool>
+          </property>
+          <property name="autoExclusive">
+           <bool>true</bool>
           </property>
          </widget>
         </item>
-        <item row="4" column="2" colspan="2">
+        <item row="2" column="4">
+         <widget class="QPushButton" name="pb_setManuSpd">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>119</width>
+            <height>55</height>
+           </size>
+          </property>
+          <property name="sizeIncrement">
+           <size>
+            <width>0</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="baseSize">
+           <size>
+            <width>105</width>
+            <height>51</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>设定</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="autoRepeat">
+           <bool>false</bool>
+          </property>
+          <property name="autoExclusive">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="4">
+         <widget class="QPushButton" name="pb_setAutoSpd">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>119</width>
+            <height>55</height>
+           </size>
+          </property>
+          <property name="sizeIncrement">
+           <size>
+            <width>0</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="baseSize">
+           <size>
+            <width>105</width>
+            <height>51</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>设定</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="autoRepeat">
+           <bool>false</bool>
+          </property>
+          <property name="autoExclusive">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="2" colspan="3">
          <widget class="QLabel" name="label_alarm">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Minimum">

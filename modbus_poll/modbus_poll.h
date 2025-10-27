@@ -11,6 +11,7 @@
 #include <QList>
 #include <QMap>
 #include <QTimer>
+#include <QLCDNumber>
 #include <vector>
 
 #include "modbus_tcp_usr/modbus_tcp_usr.h"
@@ -18,6 +19,34 @@
 
 #define DI_NUM (84)
 #define DO_NUM (80)
+
+#define BIT_MASK(offset) (1 << (offset))
+#define Util_setBit(val, offset) ((val) | BIT_MASK(offset))
+#define Util_clrBit(val, offset) ((val) & (~BIT_MASK(offset)))
+#define Util_isBitSet(val, offset) (((val) & BIT_MASK(offset)) != 0)
+#define Util_isBitNotSet(val, offset) (!Util_isBitSet((val), (offset)))
+
+enum CTRL_STATE : int {
+    POWER_AGAIN = -6, // 需断电并【等待30秒】再上电
+    NOT_CONN = -5,    // 未连接控制器
+    INIT_FAIL = -4,   // 初始化失败
+    MUST_REBOOT = -3, // 须重启
+    SERVO_ERR = -2,   // 伺服错误
+    EMERG_STOP = -1,  // 急停
+    NOT_INIT = 0,     // 未初始化
+    READY,            // 待机
+    AUTO_ZC_RUN,      // 自动原点复归运行中
+    MPG_CTRL_RUN,     // 手轮控制运行中
+    MANUAL_CTRL_RUN,  // 手动控制运行中
+    AUTO_CTRL_RUN,    // 自动运转运行中
+};
+
+enum WORK_MODE : int {
+    WOKR_MODE_MANUAL = 0, // 手动模式
+    WOKR_MODE_AUTO,       // 自动模式
+    WOKR_MODE_ORG,        // 原点复归
+    WORK_MODE_NUM,
+};
 
 enum _AXIS {
     AXIS_Y,
@@ -124,5 +153,10 @@ private:
     void updateDOSta();
     void updateInputReg();
     void updateReg();
+
+    
+    void appendServoErrMsg(const int errCode, QString &msg);
+    void dealRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void* data, UI_TYPE uiType, void *uiPtr);
+    void dealInputRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void* data, UI_TYPE uiType, void *uiPtr);
 };
 #endif // MODBUS_POLL_H

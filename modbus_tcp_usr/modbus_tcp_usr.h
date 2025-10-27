@@ -25,6 +25,12 @@
 #define MODBUS_REGISTERS_NB         (0x01FF) // 保持寄存器(uint16_t)个数
 #define MODBUS_INPUT_REGISTERS_NB   (0x01FF) // 输入寄存器(uint16_t)个数
 
+// 一次读取地址个数
+#define MODBUS_READ_INPUT_BITS       (100)
+#define MODBUS_READ_BITS             (100)
+#define MODBUS_READ_INPUT_REG        (100)
+#define MODBUS_READ_REG              (10)
+
 #define MODBUS_TCP_IP_SRV_PORT      (502)    // 端口号
 #define MODBUS_STRING_ADDRESS_LENGTH (4)     // 字符串地址占用长度 (字节数 = 长度 * 2)
 
