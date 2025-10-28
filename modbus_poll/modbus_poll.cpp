@@ -135,13 +135,13 @@ int modbusPoll::showDefaultUi()
     labCell3->setStyleSheet(styleSheetView);
     labTcpSta = new QLabel("正在建立Modbus通信...", this);
     labTcpSta->setStyleSheet(styleSheetText);
-    labTcpSta->setMinimumWidth(300);
+    // labTcpSta->setMinimumWidth(300);
 
     // 将初始化的标签添加到底部状态栏上
     ui->statusbar->addWidget(labCell1);
     ui->statusbar->addWidget(labAppSta);
-    ui->statusbar->addWidget(labCell3);
-    ui->statusbar->addWidget(labTcpSta);
+    ui->statusbar->addPermanentWidget(labCell3);
+    ui->statusbar->addPermanentWidget(labTcpSta);
 
     return 0;
 }
@@ -399,7 +399,7 @@ void modbusPoll::dealInputRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void
         if (dataType == MB_DATA_TYPE::DOUBLE64) {
             double val = *((double *)data);
             if (ADDR_AXIS_POS_BEGIN <= addr && addr <=ADDR_AXIS_POS_END) {
-                val = val * 100.0;
+                val = val * 1000.0;
             }
             if (abs(val) < 0.01)
                 val = 0.0;
