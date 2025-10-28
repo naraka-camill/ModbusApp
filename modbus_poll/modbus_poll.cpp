@@ -86,11 +86,11 @@ int modbusPoll::initUICache()
         {0x0036, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisAcc[AXIS_SX], UI_LCD_NUM, ui->lcdNum_acc_4)},
         {0x003A, MbAdsInfo(MB_DATA_TYPE::DOUBLE64, &regData.axisAcc[AXIS_SZ], UI_LCD_NUM, ui->lcdNum_acc_5)},
         // 轴错误码（轴警报码）
-        {0x003E, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_Y], UI_LABEL, ui->label_alarm)},
-        {0x0040, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_MX], UI_LABEL, ui->label_alarm)},
-        {0x0042, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_MZ], UI_LABEL, ui->label_alarm)},
-        {0x0044, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_SX], UI_LABEL, ui->label_alarm)},
-        {0x0046, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_SZ], UI_LABEL, ui->label_alarm)},
+        {0x003E, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_Y], UI_TEXT_BROWSER, ui->textBrow_alarm)},
+        {0x0040, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_MX], UI_TEXT_BROWSER, ui->textBrow_alarm)},
+        {0x0042, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_MZ], UI_TEXT_BROWSER, ui->textBrow_alarm)},
+        {0x0044, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_SX], UI_TEXT_BROWSER, ui->textBrow_alarm)},
+        {0x0046, MbAdsInfo(MB_DATA_TYPE::UINT32, &regData.axisErr[AXIS_SZ], UI_TEXT_BROWSER, ui->textBrow_alarm)},
         // 生产管理
         {0x0048, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.takeOutTime, UI_LABEL, ui->label_takeOutTime)},
         {0x004A, MbAdsInfo(MB_DATA_TYPE::FLOAT32, &regData.moldingTime, UI_LABEL, ui->label_moldingTime)},
@@ -123,11 +123,11 @@ int modbusPoll::showDefaultUi()
     ui->tw_DI->setCurrentIndex(0);
     ui->tw_DO->setCurrentIndex(0);
 
-    const QString styleSheetView = "background: #cdcdcd; border: 0px solid #e6e6e6;border-radius: 6px;";
+    const QString styleSheetView = "background: #71b468; border: 0px solid #e6e6e6;border-radius: 3px;";
     const QString styleSheetText = "background: #e6e6e6; border: 0px solid #e6e6e6;border-radius: 0px;";
 
     // 初始化状态栏
-    QLabel *labCell1 = new QLabel("软件状态:", this);
+    QLabel *labCell1 = new QLabel("软件状态v1.0.1:", this);
     labCell1->setStyleSheet(styleSheetView);
     labAppSta = new QLabel("正在初始化UI...", this);
     labAppSta->setStyleSheet(styleSheetText);
@@ -442,18 +442,6 @@ void modbusPoll::dealInputRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void
                 case WOKR_MODE_ORG:    text = "原点复归"; break;
                 default:               text = "无状态"; break;
             }
-        } else if (ADDR_ALARM_BEGIN <= addr && addr <= ADDR_ALARM_END) {
-            bool isErr = false;
-            for (int i = AXIS_Y; i < AXIS_NUM; i++) {
-                if (regData.axisErr[i] != 0) {
-                    isErr = true;
-                    text = text + "轴" + i + "伺服报错:";
-                    appendServoErrMsg(regData.axisErr[i], text);
-                }
-            }
-            if (!isErr) {
-                text = "无警报";
-            }
 
         } else if (ADDR_PRODUCT_MANAGE_BEGIN <= addr && addr <= ADDR_PRODUCT_MANAGE_END) {
             if (dataType == MB_DATA_TYPE::INT32) {
@@ -465,6 +453,28 @@ void modbusPoll::dealInputRegCache2UI(uint16_t addr, MB_DATA_TYPE dataType, void
             QString text = QString::number(*((int32_t *)data));
         }
         label->setText(text);
+    } else if (uiType == UI_TEXT_BROWSER) {
+        QTextBrowser *textBrow = (QTextBrowser *)uiPtr;
+        QString text;
+        textBrow->setText(" ");
+        if (ADDR_ALARM_BEGIN <= addr && addr <= ADDR_ALARM_END) {
+            bool isErr = false;
+            for (int i = AXIS_Y; i < AXIS_NUM; i++) {
+                if (regData.axisErr[i] != 0) {
+                    isErr = true;
+                    QString textColor = QString("<font color=\"#822db8\">%1</font>");
+                    // QString textColor = QString("%1");
+                    textColor = textColor.arg("轴" + QString::number(i + 1) + "伺服报错(错误码:0x" +QString::number(regData.axisErr[i], 16) + ")");
+                    textBrow->append(textColor);
+                    QString text;
+                    appendServoErrMsg(regData.axisErr[i], text);
+                    textBrow->append(text);
+                }
+            }
+            if (!isErr) {
+                textBrow->append("无警报");
+            }
+        }
     }
 }
 
@@ -686,7 +696,9 @@ QObject::tr("表示检测到软件心跳包错误。"),
     for (unsigned int i = 0; i < errMsgVec.size(); i++) {
         if (Util_isBitSet(errCode, i)) {
             // msg += ("\n- " + errMsgVec[i]);
-            msg += ("\n- " + errMsgVec[i] + "\n" + adviceMsgVec[i] + "\n");
+            // msg += ("\n- " + errMsgVec[i] + "\n" + adviceMsgVec[i] + "\n");
+            msg.append("\n- " + errMsgVec[i]);
+            msg.append("\n- " + adviceMsgVec[i] + "\n");
         }
     }
 }

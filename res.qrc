@@ -2,5 +2,6 @@
     <qresource prefix="/">
         <file>qrc/fonts/HarmonyOS_Sans_Condensed_Medium.ttf</file>
         <file>qrc/fonts/HarmonyOS_Sans_SC_Medium.ttf</file>
+        <file>qrc/icon/modbus-icon.png</file>
     </qresource>
 </RCC>

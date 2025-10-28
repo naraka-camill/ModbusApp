@@ -19,6 +19,10 @@
   <property name="windowTitle">
    <string>Mes上位机</string>
   </property>
+  <property name="windowIcon">
+   <iconset resource="../res.qrc">
+    <normaloff>:/qrc/icon/modbus-icon.png</normaloff>:/qrc/icon/modbus-icon.png</iconset>
+  </property>
   <property name="windowOpacity">
    <double>50.000000000000000</double>
   </property>
@@ -368,7 +372,7 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
        <string notr="true"/>
       </property>
       <property name="currentIndex">
-       <number>4</number>
+       <number>1</number>
       </property>
       <widget class="QWidget" name="page_1">
        <layout class="QGridLayout" name="gridLayout">
@@ -1622,7 +1626,7 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
         <item row="0" column="0">
          <widget class="QTabWidget" name="tw_DO">
           <property name="currentIndex">
-           <number>1</number>
+           <number>2</number>
           </property>
           <widget class="QWidget" name="tab">
            <attribute name="title">
@@ -1836,6 +1840,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
            <layout class="QGridLayout" name="gridLayout_8">
             <item row="0" column="0">
              <widget class="QPushButton" name="pb_DO_23">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1849,6 +1859,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="0" column="1">
              <widget class="QPushButton" name="pb_DO_31">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1862,6 +1878,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="1" column="0">
              <widget class="QPushButton" name="pb_DO_24">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1875,6 +1897,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="1" column="1">
              <widget class="QPushButton" name="pb_DO_32">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1888,6 +1916,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="2" column="0">
              <widget class="QPushButton" name="pb_DO_25">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1901,6 +1935,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="2" column="1">
              <widget class="QPushButton" name="pb_DO_33">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1914,6 +1954,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="3" column="0">
              <widget class="QPushButton" name="pb_DO_26">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1927,6 +1973,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="3" column="1">
              <widget class="QPushButton" name="pb_DO_34">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1940,6 +1992,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="4" column="0">
              <widget class="QPushButton" name="pb_DO_27">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1953,6 +2011,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="4" column="1">
              <widget class="QPushButton" name="pb_DO_35">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1966,6 +2030,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="5" column="0">
              <widget class="QPushButton" name="pb_DO_28">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1979,6 +2049,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="5" column="1">
              <widget class="QPushButton" name="pb_DO_36">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -1992,6 +2068,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="6" column="0">
              <widget class="QPushButton" name="pb_DO_29">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2005,6 +2087,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="6" column="1">
              <widget class="QPushButton" name="pb_DO_37">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2018,6 +2106,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="7" column="0">
              <widget class="QPushButton" name="pb_DO_30">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2031,6 +2125,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="7" column="1">
              <widget class="QPushButton" name="pb_DO_38">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2066,6 +2166,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </property>
             <item row="1" column="4">
              <widget class="QPushButton" name="pb_DO_65">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2079,6 +2185,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="6" column="1">
              <widget class="QPushButton" name="pb_DO_71">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2092,6 +2204,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="7" column="3">
              <widget class="QPushButton" name="pb_DO_52">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2105,6 +2223,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="2" column="4">
              <widget class="QPushButton" name="pb_DO_58">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2118,6 +2242,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="4" column="3">
              <widget class="QPushButton" name="pb_DO_48">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2131,6 +2261,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="1" column="1">
              <widget class="QPushButton" name="pb_DO_61">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2144,6 +2280,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="6" column="4">
              <widget class="QPushButton" name="pb_DO_73">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2157,6 +2299,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="0" column="1">
              <widget class="QPushButton" name="pb_DO_53">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2170,6 +2318,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="3" column="1">
              <widget class="QPushButton" name="pb_DO_62">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2183,6 +2337,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="2" column="5">
              <widget class="QPushButton" name="pb_DO_60">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2196,6 +2356,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="6" column="5">
              <widget class="QPushButton" name="pb_DO_74">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2209,6 +2375,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="0" column="4">
              <widget class="QPushButton" name="pb_DO_57">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2222,6 +2394,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="3" column="3">
              <widget class="QPushButton" name="pb_DO_64">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2235,6 +2413,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="7" column="5">
              <widget class="QPushButton" name="pb_DO_70">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2248,6 +2432,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="7" column="4">
              <widget class="QPushButton" name="pb_DO_69">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2261,6 +2451,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="4" column="5">
              <widget class="QPushButton" name="pb_DO_50">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2274,6 +2470,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="0" column="5">
              <widget class="QPushButton" name="pb_DO_59">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2287,6 +2489,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="3" column="4">
              <widget class="QPushButton" name="pb_DO_66">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2300,6 +2508,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="2" column="3">
              <widget class="QPushButton" name="pb_DO_56">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2313,6 +2527,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="3" column="5">
              <widget class="QPushButton" name="pb_DO_68">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2326,6 +2546,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="1" column="5">
              <widget class="QPushButton" name="pb_DO_67">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2339,6 +2565,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="0" column="3">
              <widget class="QPushButton" name="pb_DO_55">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2352,6 +2584,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="4" column="4">
              <widget class="QPushButton" name="pb_DO_49">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2365,6 +2603,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="9" column="1">
              <widget class="QPushButton" name="pb_DO_75">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2378,6 +2622,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="7" column="1">
              <widget class="QPushButton" name="pb_DO_51">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2391,6 +2641,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="1" column="3">
              <widget class="QPushButton" name="pb_DO_63">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2404,6 +2660,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="6" column="3">
              <widget class="QPushButton" name="pb_DO_72">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2417,6 +2679,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="2" column="1">
              <widget class="QPushButton" name="pb_DO_54">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2430,6 +2698,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="4" column="1">
              <widget class="QPushButton" name="pb_DO_47">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2446,6 +2720,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="9" column="3">
              <widget class="QPushButton" name="pb_DO_76">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2459,6 +2739,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="9" column="4">
              <widget class="QPushButton" name="pb_DO_77">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2472,6 +2758,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="9" column="5">
              <widget class="QPushButton" name="pb_DO_78">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2485,6 +2777,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="10" column="1">
              <widget class="QPushButton" name="pb_DO_79">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -2498,6 +2796,12 @@ QTabBar::tab::pressed, QTabBar::tab::selected {
             </item>
             <item row="10" column="3">
              <widget class="QPushButton" name="pb_DO_80">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>141</width>
@@ -3285,7 +3589,6 @@ border-radius: 0px;
            <font>
             <family>:/qrc/fonts/HarmonyOS_Sans_SC_Medium.ttf</family>
             <pointsize>-1</pointsize>
-            <weight>50</weight>
             <bold>false</bold>
            </font>
           </property>
@@ -3678,33 +3981,14 @@ border-radius: 0px;
             <verstretch>0</verstretch>
            </sizepolicy>
           </property>
-          <property name="digitCount">
-           <number>3</number>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="0" colspan="2">
-         <widget class="QLabel" name="label_70">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>299</height>
+            <height>69</height>
            </size>
           </property>
-          <property name="styleSheet">
-           <string notr="true">background: rgb(193, 153, 88);</string>
-          </property>
-          <property name="text">
-           <string>警报码(轴号+警报代码)</string>
-          </property>
-          <property name="alignment">
-           <set>Qt::AlignCenter</set>
+          <property name="digitCount">
+           <number>3</number>
           </property>
          </widget>
         </item>
@@ -3715,6 +3999,12 @@ border-radius: 0px;
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>69</height>
+           </size>
           </property>
           <property name="digitCount">
            <number>3</number>
@@ -3728,6 +4018,12 @@ border-radius: 0px;
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>69</height>
+           </size>
           </property>
           <property name="digitCount">
            <number>3</number>
@@ -3745,7 +4041,7 @@ border-radius: 0px;
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>61</height>
+            <height>69</height>
            </size>
           </property>
           <property name="styleSheet">
@@ -3820,7 +4116,7 @@ border-radius: 0px;
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>61</height>
+            <height>69</height>
            </size>
           </property>
           <property name="styleSheet">
@@ -3845,7 +4141,7 @@ border-radius: 0px;
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>61</height>
+            <height>69</height>
            </size>
           </property>
           <property name="styleSheet">
@@ -3895,7 +4191,7 @@ border-radius: 0px;
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>60</height>
+            <height>69</height>
            </size>
           </property>
           <property name="styleSheet">
@@ -3946,7 +4242,7 @@ QSpinBox:hover {
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>60</height>
+            <height>69</height>
            </size>
           </property>
           <property name="styleSheet">
@@ -3997,7 +4293,7 @@ QSpinBox:hover {
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>60</height>
+            <height>69</height>
            </size>
           </property>
           <property name="styleSheet">
@@ -4048,7 +4344,7 @@ QSpinBox:hover {
           <property name="minimumSize">
            <size>
             <width>119</width>
-            <height>55</height>
+            <height>69</height>
            </size>
           </property>
           <property name="sizeIncrement">
@@ -4088,7 +4384,7 @@ QSpinBox:hover {
           <property name="minimumSize">
            <size>
             <width>119</width>
-            <height>55</height>
+            <height>69</height>
            </size>
           </property>
           <property name="sizeIncrement">
@@ -4128,7 +4424,7 @@ QSpinBox:hover {
           <property name="minimumSize">
            <size>
             <width>119</width>
-            <height>55</height>
+            <height>69</height>
            </size>
           </property>
           <property name="sizeIncrement">
@@ -4157,8 +4453,8 @@ QSpinBox:hover {
           </property>
          </widget>
         </item>
-        <item row="4" column="2" colspan="3">
-         <widget class="QLabel" name="label_alarm">
+        <item row="4" column="0">
+         <widget class="QLabel" name="label_70">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
             <horstretch>0</horstretch>
@@ -4175,10 +4471,28 @@ QSpinBox:hover {
            <string notr="true">background: rgb(193, 153, 88);</string>
           </property>
           <property name="text">
-           <string>无警报</string>
+           <string>警报码
+(轴号+警报代码)</string>
           </property>
           <property name="alignment">
            <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1" colspan="4">
+         <widget class="QTextBrowser" name="textBrow_alarm">
+          <property name="styleSheet">
+           <string notr="true">background: rgb(193, 153, 88);</string>
+          </property>
+          <property name="html">
+           <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: &quot;\2610&quot;; }
+li.checked::marker { content: &quot;\2612&quot;; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:':/qrc/fonts/HarmonyOS_Sans_SC_Medium.ttf'; font-size:20px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;无警报&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
          </widget>
         </item>

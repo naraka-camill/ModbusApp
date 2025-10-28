@@ -12,6 +12,7 @@
 #include <QMap>
 #include <QTimer>
 #include <QLCDNumber>
+#include <QTextBrowser>
 #include <vector>
 
 #include "modbus_tcp_usr/modbus_tcp_usr.h"
@@ -73,15 +74,16 @@ enum UI_TYPE {
     UI_NONE,
     UI_LCD_NUM,
     UI_LABEL,
+    UI_TEXT_BROWSER,
 };
 
 struct RegData
 {
-    double axisPos[AXIS_NUM];
-    double axisRpm[AXIS_NUM];
-    double axisAcc[AXIS_NUM];
-    double axisLoad[AXIS_NUM];
-    uint32_t axisErr[AXIS_NUM];
+    double axisPos[AXIS_NUM] = {0};
+    double axisRpm[AXIS_NUM] = {0};
+    double axisAcc[AXIS_NUM] = {0};
+    double axisLoad[AXIS_NUM] = {0};
+    uint32_t axisErr[AXIS_NUM] = {0};
 
     int ctrlSta;
     int workMode;
