@@ -148,6 +148,7 @@ private:
     int showDefaultUi();
     int connectInit();
     void update();
+    void updateAppSta(bool isUpdate = true);
     void updateTcpSta();
     void updateDISta();
     void updateDOSta();

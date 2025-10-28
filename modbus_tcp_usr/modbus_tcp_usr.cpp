@@ -1,9 +1,29 @@
 #include "modbus_tcp_usr.h"
 
+struct WriteBitsParam {
+    int coilAddr;
+    int status;
+
+    WriteBitsParam(int _coilAddr, int _status)
+    : coilAddr(_coilAddr), status(_status) {}
+};
+
+struct WriteRegsParam {
+    int addr;
+    int nb;
+    uint16_t *data;
+
+    WriteRegsParam(int _addr, int _nb, uint16_t *_data)
+    : addr(_addr), nb(_nb), data(_data) {}
+};
+
 modbus_mapping_t *mb_mapping = nullptr;
 modbus_t *ctx = nullptr;
 int tcpSta = MODBUS_TCP_STA_UNKNOW;
 std::mutex mutex;
+std::queue<WriteBitsParam> wBitsParam;
+std::queue<WriteRegsParam> wRegsParam;
+
 
 int getModbusMapPtr(modbus_mapping_t *&_mb_mapping)
 {
@@ -20,6 +40,24 @@ int getModbusMapPtr(modbus_mapping_t *&_mb_mapping)
 int getModbusTcpSta()
 {
     return tcpSta;
+}
+
+int writeModbusProcess()
+{
+    if (!wBitsParam.empty()) {
+        WriteBitsParam param = wBitsParam.front();
+        wBitsParam.pop();
+        writeModbusBit(param.coilAddr, param.status);
+    }
+
+    if (!wRegsParam.empty()) {
+        WriteRegsParam param = wRegsParam.front();
+        wRegsParam.pop();
+        writeModbusReg(param.addr, param.nb, param.data);
+        delete[] param.data;
+    }
+
+    return 0;
 }
 
 
@@ -39,7 +77,7 @@ void modbusProcess()
 #endif // DBG_UI
 
     ctx = modbus_new_tcp("192.168.2.123", MODBUS_TCP_IP_SRV_PORT);
-    modbus_set_response_timeout(ctx, 3, 0); // 3秒超时
+    modbus_set_response_timeout(ctx, 1, 0); // 1秒超时
     modbus_set_slave(ctx, 1);
     // modbus_set_debug(ctx, 1); //开启调试信息
 
@@ -50,9 +88,18 @@ void modbusProcess()
             Sleep(1000);
             continue;
         }
+
+        // 试读一次数据，检查是否连接正常
+        ret = modbus_read_input_bits(ctx, 0x0000, 1, mb_mapping->tab_input_bits);
+        if (ret < 0) {
+            tcpSta = MODBUS_TCP_STA_NO_CONNECT;
+            printf("[code:%d] 连接超时\n", ret);
+            continue;
+        }
+
         tcpSta = MODBUS_TCP_STA_SUCCESS;
         printf("[code:%d] 已连接\n", ret);
-        
+
 
         for (;;) {
             
@@ -85,6 +132,9 @@ void modbusProcess()
             rc = modbus_read_input_registers(ctx, 0x0000, MODBUS_READ_INPUT_REG, mb_mapping->tab_input_registers);
             mutex.unlock();
 
+            Sleep(MODBUS_RATE_MS);
+            writeModbusProcess();
+
             if (rc < 0) {
                 tcpSta = MODBUS_TCP_STA_FAILE;
                 printf("[code:%d] 已断开，%s\n", rc, modbus_strerror(errno));
@@ -96,6 +146,17 @@ void modbusProcess()
     modbus_mapping_free(mb_mapping);
     modbus_close(ctx);
     modbus_free(ctx);
+}
+
+#define QUEUE_MAX_NUM (8)
+int writeModbusBitNonBlock(int coilAddr, int status)
+{
+    if (wBitsParam.size() >= QUEUE_MAX_NUM) {
+        printf("写入线圈队列满(长度%d), 无法入队\n", QUEUE_MAX_NUM);
+        return -1;
+    }
+    wBitsParam.push(WriteBitsParam(coilAddr, status));
+    return 0;
 }
 
 int writeModbusBit(int coilAddr, int status)
@@ -116,7 +177,18 @@ int writeModbusBit(int coilAddr, int status)
     return ret;
 }
 
-int writeModbusReg(int addr, int nb, const uint16_t *data)
+int writeModbusRegNonBlock(int addr, int nb, uint16_t *data)
+{
+    if (wRegsParam.size() >= QUEUE_MAX_NUM) {
+        printf("写入寄存器队列满(长度%d), 无法入队\n", QUEUE_MAX_NUM);
+        return -1;
+    }
+    uint16_t *_data = new uint16_t[nb];
+    memcpy(_data, data, nb * sizeof(uint16_t));
+    wRegsParam.push(WriteRegsParam(addr, nb, _data));
+}
+
+int writeModbusReg(int addr, int nb, uint16_t *data)
 {
     if (ctx == nullptr) {
         printf("通信未建立连接\n");

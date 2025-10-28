@@ -5,6 +5,8 @@
 #define UI_BACKGROUND_YELLOW ("background:yellow;")
 #define UI_BACKGROUND_NONE   ("")
 
+#define APP_READY_STA        ("待机")
+
 modbusPoll::modbusPoll(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::modbusPoll)
@@ -33,7 +35,7 @@ int modbusPoll::init()
 
     // 初始化modbus地址
     while (mbPtr == nullptr) { getModbusMapPtr(mbPtr); }
-    labAppSta->setText("待机");
+    labAppSta->setText(APP_READY_STA);
 
     // 创建周期函数
     QTimer *timer1 = new QTimer(this);
@@ -157,25 +159,40 @@ int modbusPoll::connectInit()
     connect(ui->pushButton_5, &QPushButton::clicked, [&](){ ui->stackedWidget->setCurrentIndex(4); });
     
     connect(ui->pb_setOrgSpd, &QPushButton::clicked, [&](){
+        const int nb = 2;
         int val = ui->spinBox_orgSpdPec->value();
         val = val * 100;
-        uint16_t data[2];
+        uint16_t data[nb];
         MODBUS_SET_INT32_TO_INT16(data, 0, val);
-        writeModbusReg(ADDR_ORG_SPD, 2, data);
+        writeModbusRegNonBlock(ADDR_ORG_SPD, nb, data);
+        char text[100];
+        sprintf(text, "写入寄存器[0x%04X~0x%04X]=%d", ADDR_ORG_SPD, ADDR_ORG_SPD + nb, val);
+        labAppSta->setText(text);
+        updateAppSta(false);
     });
     connect(ui->pb_setManuSpd, &QPushButton::clicked, [&](){
+        const int nb = 2;
         int val = ui->spinBox_ManuSpdPec->value();
         val = val * 100;
-        uint16_t data[2];
+        uint16_t data[nb];
         MODBUS_SET_INT32_TO_INT16(data, 0, val);
-        writeModbusReg(ADDR_MANU_SPD, 2, data);
+        writeModbusRegNonBlock(ADDR_MANU_SPD, nb, data);
+        char text[100];
+        sprintf(text, "写入寄存器[0x%04X~0x%04X]=%d", ADDR_MANU_SPD, ADDR_MANU_SPD + nb, val);
+        labAppSta->setText(text);
+        updateAppSta(false);
     });
     connect(ui->pb_setAutoSpd, &QPushButton::clicked, [&](){
+        const int nb = 2;
         int val = ui->spinBox_AutoSpdPec->value();
         val = val * 100;
-        uint16_t data[2];
+        uint16_t data[nb];
         MODBUS_SET_INT32_TO_INT16(data, 0, val);
-        writeModbusReg(ADDR_AUTO_SPD, 2, data);
+        writeModbusRegNonBlock(ADDR_AUTO_SPD, nb, data);
+        char text[100];
+        sprintf(text, "写入寄存器[0x%04X~0x%04X]=%d", ADDR_AUTO_SPD, ADDR_AUTO_SPD + nb, val);
+        labAppSta->setText(text);
+        updateAppSta(false);
     });
 
     // DO
@@ -185,7 +202,11 @@ int modbusPoll::connectInit()
 
         connect(pb, &QPushButton::clicked, [=](){
             int sta = mbPtr->tab_bits[i];
-            writeModbusBit(i, !sta);
+            writeModbusBitNonBlock(i, !sta);
+            char text[100];
+            sprintf(text, "写入线圈[0x%04X]=%d", i, !sta);
+            labAppSta->setText(text);
+            updateAppSta(false);
         });
     }
 
@@ -199,6 +220,7 @@ int modbusPoll::connectInit()
 
 void modbusPoll::update()
 {
+    updateAppSta();
     updateTcpSta();
     updateDISta();
     updateDOSta();
@@ -206,6 +228,22 @@ void modbusPoll::update()
     updateReg();
 }
 
+void modbusPoll::updateAppSta(bool isUpdate)
+{
+    static int cnt = 0;
+
+    if (!isUpdate) {
+        cnt = 0;
+        return;
+    }
+
+    while (cnt++ < 10) { return; }
+    cnt = 0;
+
+    if (labAppSta->text() != APP_READY_STA) {
+        labAppSta->setText(APP_READY_STA);
+    }
+}
 
 void modbusPoll::updateTcpSta()
 {
@@ -219,6 +257,8 @@ void modbusPoll::updateTcpSta()
         labTcpSta->setText("已连接");
     } else if (tcpSta == MODBUS_TCP_STA_FAILE) {
         labTcpSta->setText("断开");
+    } else if (tcpSta == MODBUS_TCP_STA_NO_CONNECT) {
+        labTcpSta->setText("未连接");
     }
 }
 

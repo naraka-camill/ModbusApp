@@ -12,13 +12,16 @@
 #include <string.h>
 #include <time.h>
 #include <mutex>
+#include <vector>
+#include <queue>
+#include <algorithm>
 
 #include "3rdparty/libmodbus/src/modbus.h"
 
 
 // #define DBG_UI  // 仅调试UI
 
-#define MODBUS_RATE_MS (50)
+#define MODBUS_RATE_MS (40)
 #define UI_RATE_MS     (200)
 
 #define MODBUS_BITS_NB              (0x01FF) // 输出线圈(uint8_t)个数
@@ -39,6 +42,7 @@ enum MODBUS_TCP_STA : int {
     MODBUS_TCP_STA_UNKNOW,
     MODBUS_TCP_STA_FAILE,
     MODBUS_TCP_STA_SUCCESS,
+    MODBUS_TCP_STA_NO_CONNECT,
 };
 
 void test();
@@ -46,7 +50,9 @@ void modbusProcess();
 int getModbusMapPtr(modbus_mapping_t *&_mb_mapping);
 int getModbusTcpSta();
 
-int writeModbusBit(int coilAddr, int status);
-int writeModbusReg(int addr, int nb, const uint16_t *data);
+int writeModbusBitNonBlock(int coilAddr, int status); // 非阻塞函数
+int writeModbusBit(int coilAddr, int status);  // 阻塞函数
+int writeModbusRegNonBlock(int addr, int nb, uint16_t *data);
+int writeModbusReg(int addr, int nb, uint16_t *data); // 阻塞函数
 
 #endif // MODBUS_TCP_USR_H
