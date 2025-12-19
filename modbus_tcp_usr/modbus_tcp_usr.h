@@ -22,7 +22,7 @@
 // #define DBG_UI  // 仅调试UI
 
 #define MODBUS_RATE_MS (50)
-#define UI_RATE_MS     (200)
+#define UI_RATE_MS     (100)
 
 #define MODBUS_BITS_NB              (0x01FF) // 输出线圈(uint8_t)个数
 #define MODBUS_INPUT_BITS_NB        (0x01FF) // 输入线圈(uint8_t)个数
